@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Gamified Learning Portal (Preview)</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: system-ui, sans-serif; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        // Simple preview component
+        const PreviewApp = () => {
+            const [currentPage, setCurrentPage] = useState('home');
+            const [xp, setXp] = useState(125);
+            const [streak, setStreak] = useState(3);
+            
+            const NavBar = () => (
+                <nav className="bg-white shadow-md">
+                    <div className="max-w-7xl mx-auto px-4 py-4">
+                        <div className="flex justify-between items-center">
+                            <div className="flex items-center space-x-2">
+                                <span className="text-2xl">🎓</span>
+                                <span className="font-bold text-xl text-blue-600">LearnHub</span>
+                            </div>
+                            <div className="hidden md:flex space-x-4">
+                                <button 
+                                    onClick={() => setCurrentPage('home')}
+                                    className={`px-3 py-2 rounded ${currentPage === 'home' ? 'bg-blue-100 text-blue-700' : 'text-gray-600 hover:text-gray-900'}`}
+                                >🏠 Home</button>
+                                <button 
+                                    onClick={() => setCurrentPage('courses')}
+                                    className={`px-3 py-2 rounded ${currentPage === 'courses' ? 'bg-blue-100 text-blue-700' : 'text-gray-600 hover:text-gray-900'}`}
+                                >📚 Courses</button>
+                                <button 
+                                    onClick={() => setCurrentPage('leaderboard')}
+                                    className={`px-3 py-2 rounded ${currentPage === 'leaderboard' ? 'bg-blue-100 text-blue-700' : 'text-gray-600 hover:text-gray-900'}`}
+                                >🏆 Leaderboard</button>
+                            </div>
+                            <div className="flex items-center space-x-4">
+                                <div className="bg-orange-50 text-orange-700 px-3 py-1 rounded-lg text-sm">
+                                    🔥 {streak} day streak
+                                </div>
+                                <div className="bg-blue-50 text-blue-700 px-3 py-1 rounded-lg text-sm">
+                                    ⚡ {xp} XP
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            );
+            
+            const HomePage = () => (
+                <div className="min-h-screen bg-gray-50">
+                    <div className="max-w-7xl mx-auto px-4 py-8">
+                        <div className="text-center py-16 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-2xl mb-12">
+                            <h1 className="text-6xl font-bold mb-4">Welcome to LearnHub! 🎓</h1>
+                            <p className="text-2xl mb-8 opacity-90">Gamified learning made fun! Master new skills, earn XP, unlock badges.</p>
+                            <div className="flex justify-center space-x-4">
+                                <button 
+                                    onClick={() => setCurrentPage('courses')}
+                                    className="bg-white text-blue-600 font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-gray-100"
+                                >🚀 Browse Courses</button>
+                                <button 
+                                    onClick={() => setCurrentPage('leaderboard')}
+                                    className="bg-transparent border-2 border-white text-white font-semibold py-3 px-8 rounded-lg hover:bg-white hover:text-blue-600"
+                                >🏆 View Leaderboard</button>
+                            </div>
+                        </div>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div className="text-center">
+                                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span className="text-3xl">🎯</span>
+                                </div>
+                                <h3 className="text-xl font-semibold mb-2">Interactive Challenges</h3>
+                                <p className="text-gray-600">Test your knowledge with engaging quizzes and earn XP.</p>
+                            </div>
+                            <div className="text-center">
+                                <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span className="text-3xl">🏅</span>
+                                </div>
+                                <h3 className="text-xl font-semibold mb-2">Achievement System</h3>
+                                <p className="text-gray-600">Unlock badges and maintain learning streaks.</p>
+                            </div>
+                            <div className="text-center">
+                                <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span className="text-3xl">🚀</span>
+                                </div>
+                                <h3 className="text-xl font-semibold mb-2">Progressive Learning</h3>
+                                <p className="text-gray-600">Level up with structured courses for all skill levels.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+            
+            const CoursesPage = () => {
+                const courses = [
+                    { id: 1, title: "JavaScript Basics", difficulty: "Beginner", lessons: 5, progress: 60, tags: ["JavaScript", "Programming"] },
+                    { id: 2, title: "React Fundamentals", difficulty: "Intermediate", lessons: 6, progress: 30, tags: ["React", "Frontend"] },
+                    { id: 3, title: "CSS Mastery", difficulty: "Intermediate", lessons: 5, progress: 0, tags: ["CSS", "Styling"] },
+                    { id: 4, title: "Python Programming", difficulty: "Beginner", lessons: 7, progress: 0, tags: ["Python", "Programming"] },
+                ];
+                
+                return (
+                    <div className="min-h-screen bg-gray-50">
+                        <div className="max-w-7xl mx-auto px-4 py-8">
+                            <div className="text-center mb-8">
+                                <h1 className="text-3xl font-bold mb-4">Courses</h1>
+                                <p className="text-lg text-gray-600">Discover and master new skills</p>
+                            </div>
+                            
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {courses.map(course => (
+                                    <div key={course.id} className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+                                        <div className="flex justify-between items-start mb-4">
+                                            <h3 className="text-xl font-semibold">{course.title}</h3>
+                                            <span className={`px-2 py-1 rounded-full text-xs ${
+                                                course.difficulty === 'Beginner' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'
+                                            }`}>
+                                                {course.difficulty}
+                                            </span>
+                                        </div>
+                                        <div className="flex justify-between text-sm text-gray-500 mb-4">
+                                            <span>📚 {course.lessons} lessons</span>
+                                            <span>⏱️ 4-6 hours</span>
+                                        </div>
+                                        <div className="flex flex-wrap gap-2 mb-4">
+                                            {course.tags.map(tag => (
+                                                <span key={tag} className="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs">{tag}</span>
+                                            ))}
+                                        </div>
+                                        {course.progress > 0 && (
+                                            <div className="mb-4">
+                                                <div className="flex justify-between text-sm mb-1">
+                                                    <span>Progress</span>
+                                                    <span>{course.progress}%</span>
+                                                </div>
+                                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                                    <div className="bg-blue-500 h-2 rounded-full" style={{ width: `${course.progress}%` }}></div>
+                                                </div>
+                                            </div>
+                                        )}
+                                        <button 
+                                            onClick={() => {
+                                                alert(`Starting course: ${course.title}\n\nIn the full app, this would:\n• Show detailed course content\n• Track lesson progress\n• Award XP for completion\n• Unlock quizzes and badges`);
+                                            }}
+                                            className="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg"
+                                        >
+                                            {course.progress > 0 ? 'Continue Learning' : 'Start Course'}
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                );
+            };
+            
+            const LeaderboardPage = () => {
+                const users = [
+                    { rank: 1, name: "Alexandra Chen", xp: 420, level: 5 },
+                    { rank: 2, name: "Marcus Johnson", xp: 385, level: 4 },
+                    { rank: 3, name: "You", xp: 125, level: 2, isUser: true },
+                    { rank: 4, name: "Priya Patel", xp: 295, level: 3 },
+                    { rank: 5, name: "Carlos Rodriguez", xp: 280, level: 3 },
+                ];
+                
+                return (
+                    <div className="min-h-screen bg-gray-50">
+                        <div className="max-w-7xl mx-auto px-4 py-8">
+                            <div className="text-center mb-8">
+                                <h1 className="text-3xl font-bold mb-4">Leaderboard</h1>
+                                <p className="text-lg text-gray-600">See how you stack up!</p>
+                            </div>
+                            
+                            <div className="bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg p-6 mb-8 text-center">
+                                <div className="flex justify-center items-center space-x-8">
+                                    <div>
+                                        <div className="text-3xl font-bold">#3</div>
+                                        <div className="text-blue-100">Your Rank</div>
+                                    </div>
+                                    <div className="w-px h-12 bg-blue-300"></div>
+                                    <div>
+                                        <div className="text-3xl font-bold">{xp}</div>
+                                        <div className="text-blue-100">Total XP</div>
+                                    </div>
+                                    <div className="w-px h-12 bg-blue-300"></div>
+                                    <div>
+                                        <div className="text-3xl font-bold">Level 2</div>
+                                        <div className="text-blue-100">Current Level</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg shadow-md overflow-hidden">
+                                <div className="px-6 py-4 bg-blue-50 border-b">
+                                    <h2 className="text-lg font-semibold text-blue-900">🏆 Top Learners</h2>
+                                </div>
+                                <div className="overflow-x-auto">
+                                    <table className="w-full">
+                                        <thead className="bg-gray-50">
+                                            <tr>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Rank</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Learner</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">XP</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Level</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-gray-200">
+                                            {users.map(user => (
+                                                <tr key={user.rank} className={user.isUser ? 'bg-blue-50' : ''}>
+                                                    <td className="px-6 py-4">
+                                                        <span className="text-lg">{user.rank <= 3 ? ['🥇', '🥈', '🥉'][user.rank - 1] : `#${user.rank}`}</span>
+                                                    </td>
+                                                    <td className="px-6 py-4">
+                                                        <div className="font-medium text-gray-900">
+                                                            {user.name}
+                                                            {user.isUser && <span className="ml-2 px-2 py-1 text-xs bg-blue-100 text-blue-700 rounded-full">You</span>}
+                                                        </div>
+                                                    </td>
+                                                    <td className="px-6 py-4 font-semibold text-gray-900">{user.xp} XP</td>
+                                                    <td className="px-6 py-4">Level {user.level}</td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <div className="mt-8 bg-gradient-to-r from-green-50 to-purple-50 rounded-lg p-6">
+                                <h3 className="text-xl font-semibold mb-4 text-center">🚀 How to Earn XP</h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div className="flex justify-between bg-white p-3 rounded">
+                                        <span>📖 Complete a Lesson</span>
+                                        <span className="font-bold text-blue-600">+10 XP</span>
+                                    </div>
+                                    <div className="flex justify-between bg-white p-3 rounded">
+                                        <span>🧠 Complete a Quiz</span>
+                                        <span className="font-bold text-green-600">+50 XP</span>
+                                    </div>
+                                    <div className="flex justify-between bg-white p-3 rounded">
+                                        <span>🎯 Perfect Quiz Score</span>
+                                        <span className="font-bold text-purple-600">+25 XP Bonus</span>
+                                    </div>
+                                    <div className="flex justify-between bg-white p-3 rounded">
+                                        <span>🔥 Daily Streak</span>
+                                        <span className="font-bold text-orange-600">+15 XP</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                );
+            };
+            
+            const renderPage = () => {
+                switch(currentPage) {
+                    case 'courses': return <CoursesPage />;
+                    case 'leaderboard': return <LeaderboardPage />;
+                    default: return <HomePage />;
+                }
+            };
+            
+            return (
+                <div className="min-h-screen">
+                    <NavBar />
+                    {renderPage()}
+                    <footer className="bg-white border-t p-8 text-center text-gray-600">
+                        <p className="mb-2">🎓 <strong>LearnHub Preview</strong> - Gamified Learning Portal</p>
+                        <p className="text-sm">This is a simplified preview. Install Node.js and run the full app for complete functionality!</p>
+                        <div className="mt-4 p-4 bg-blue-50 rounded-lg">
+                            <p className="text-sm"><strong>📝 Note:</strong> This preview shows the UI/UX design. The full app includes:</p>
+                            <p className="text-xs mt-2">✅ Real quiz functionality ✅ Progress tracking ✅ Badge system ✅ Data persistence ✅ 25+ lessons</p>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+        
+        ReactDOM.render(<PreviewApp />, document.getElementById('root'));
+    </script>
+</body>
+</html>

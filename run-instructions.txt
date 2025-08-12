@@ -1,0 +1,12 @@
+# Windows PowerShell Commands to Run the Project
+
+# 1. Navigate to project directory
+cd C:/gamified-learning-portal
+
+# 2. Install dependencies (this may take a few minutes)
+npm install
+
+# 3. Start the development server
+npm run dev
+
+# 4. Open your browser and go to: http://localhost:5173
