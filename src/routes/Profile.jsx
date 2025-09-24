@@ -4,7 +4,7 @@ import Button from '../components/Button';
 import Input from '../components/Input';
 import BadgePill from '../components/BadgePill';
 import ProgressBar from '../components/ProgressBar';
-import { getUser, updateUser, getCourses, getBadges } from '../state/storage';
+import { getUser, updateUser, getCourses, getBadges, resetAllData } from '../state/storage';
 import { courseProgressPercentage, getCompletedCoursesCount, getTotalQuizzesCompleted } from '../state/selectors';
 import { getLevelFromXP, getXPForNextLevel } from '../state/gamification';
 
@@ -287,6 +287,18 @@ const Profile = () => {
               }}
             >
               Export Profile Data
+            </Button>
+            
+            <Button
+              variant="danger"
+              size="sm"
+              onClick={() => {
+                if (window.confirm('Are you sure you want to reset ALL progress? This will delete all your XP, badges, course progress, and cannot be undone!')) {
+                  resetAllData();
+                }
+              }}
+            >
+              🔄 Reset All Progress
             </Button>
           </div>
         </div>

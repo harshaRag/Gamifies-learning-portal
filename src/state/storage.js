@@ -81,3 +81,17 @@ export const getLeaderboardUsers = () => {
 export const getBadges = () => {
   return getLocal('badges') || badges;
 };
+
+// Reset all data to fresh state
+export const resetAllData = () => {
+  localStorage.removeItem('user');
+  localStorage.removeItem('courses');
+  localStorage.removeItem('leaderboardUsers');
+  localStorage.removeItem('badges');
+  console.log('All data has been reset to fresh state!');
+  // Reload the page to reflect changes
+  window.location.reload();
+};
+
+// Function to reset data via console (for debugging)
+window.resetLearningPortalData = resetAllData;

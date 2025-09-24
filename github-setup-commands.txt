@@ -1,0 +1,24 @@
+After creating your GitHub repository, run these commands:
+
+# Set the PATH for Git (run this in every new PowerShell session)
+$env:PATH += ";C:\Program Files\Git\bin"
+
+# Navigate to your project
+cd c:\gamified-learning-portal
+
+# Add the GitHub repository as origin (replace YOUR_USERNAME and YOUR_REPOSITORY_NAME)
+git remote add origin git@github.com:YOUR_USERNAME/YOUR_REPOSITORY_NAME.git
+
+# Or if you prefer HTTPS instead of SSH:
+# git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git
+
+# Rename the default branch to main (GitHub's new default)
+git branch -M main
+
+# Push the code to GitHub
+git push -u origin main
+
+# After this, your project will be live on GitHub and GitHub Pages will automatically deploy it!
+# The live site will be at: https://YOUR_USERNAME.github.io/YOUR_REPOSITORY_NAME/
+
+Note: Make sure you've set up your SSH key correctly, or use HTTPS authentication.
