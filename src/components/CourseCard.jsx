@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import ProgressBar from './ProgressBar';
 import { courseProgressPercentage } from '../state/selectors';
 
 const CourseCard = ({ course }) => {
-  const progress = courseProgressPercentage(course.id);
+  if (!course) return null;
+  
+  const progress = useMemo(() => courseProgressPercentage(course.id), [course.id]);
   
   const getDifficultyColor = (difficulty) => {
     switch (difficulty.toLowerCase()) {
@@ -38,14 +40,14 @@ const CourseCard = ({ course }) => {
 
       {/* Tags */}
       <div className="flex flex-wrap gap-2 mb-4">
-        {course.tags.map(tag => (
+        {course.tags?.map(tag => (
           <span
             key={tag}
             className="bg-primary-50 text-primary-700 px-2 py-1 rounded text-xs font-medium"
           >
             {tag}
           </span>
-        ))}
+        )) || null}
       </div>
 
       {/* Stats */}
@@ -53,7 +55,7 @@ const CourseCard = ({ course }) => {
         <div className="flex items-center space-x-4">
           <span className="flex items-center">
             <span className="mr-1">📚</span>
-            {course.lessons.length} lessons
+            {course.lessons?.length || 0} lessons
           </span>
           <span className="flex items-center">
             <span className="mr-1">⏱️</span>
